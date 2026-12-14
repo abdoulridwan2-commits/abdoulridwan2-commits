@@ -1,108 +1,117 @@
-<!-- ===== BANNIÈRE SVG =====
-  Un SVG est une image faite de texte : chaque forme (rond, rectangle, texte)
+<!-- ===== BANNIÈRE SVG PROFESSIONNELLE =====
+  Un SVG est une image faite de texte : chaque forme (rectangle, rond, texte)
   est une ligne de code. Entrée : ce code. Sortie : une image nette à toute taille.
-  - width/height : taille de l'image (1200 x 420 pixels)
-  - viewBox : la zone de dessin (même taille, pour que l'image s'adapte à l'écran) -->
+  - width / height : taille de l'image (1200 x 420 pixels)
+  - viewBox : la zone de dessin (même taille, pour que l'image s'adapte à l'écran)
+  - role="img" et aria-labelledby : aident les lecteurs d'écran (accessibilité) -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
-  <!-- title et desc : textes lus par les lecteurs d'écran (accessibilité) -->
-  <title id="title">Bannière développeur</title>
-  <desc id="desc">Illustration originale nocturne avec un développeur devant une interface lumineuse.</desc>
+  <title id="title">Abdoulaye Ridwan, Junior Product Engineer</title>
+  <desc id="desc">Bannière sobre avec le nom, le titre, les technologies et un extrait de code.</desc>
 
-  <!-- defs = la boîte à outils : couleurs dégradées et effet de lueur,
-    réutilisés plus bas avec url(#nom). -->
+  <!-- defs = la boîte à outils : dégradés, motif et flou, réutilisés plus bas avec url(#nom) -->
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#10132f"/>
-      <stop offset=".52" stop-color="#39226d"/>
-      <stop offset="1" stop-color="#101a3b"/>
+    <!-- Dégradé du fond : du bleu très foncé vers un violet profond (diagonale) -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#1b1446"/>
     </linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff74c8"/>
-      <stop offset="1" stop-color="#79e7ff"/>
+    <!-- Dégradé de l'accent : du violet vers le cyan, pour le trait et le titre -->
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#38bdf8"/>
     </linearGradient>
-    <radialGradient id="moon">
-      <stop offset="0" stop-color="#fff4dc"/>
-      <stop offset="1" stop-color="#ffc9ed"/>
-    </radialGradient>
-    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
-      <feGaussianBlur stdDeviation="9" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <!-- Motif de grille : un petit carré de 40 px répété partout, avec des lignes très discrètes -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity=".04" stroke-width="1"/>
+    </pattern>
+    <!-- Flou pour faire des halos lumineux doux -->
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="60"/>
     </filter>
   </defs>
 
-  <!-- Le fond : rectangle aux coins arrondis (rx="28") rempli par le dégradé "sky" -->
-  <rect width="1200" height="420" rx="28" fill="url(#sky)"/>
+  <!-- Le fond : rectangle aux coins arrondis (rx="28") rempli par le dégradé "bg" -->
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <!-- La grille par-dessus le fond (même forme, rempli par le motif) -->
+  <rect width="1200" height="420" rx="28" fill="url(#grid)"/>
 
-  <!-- La lune : un grand rond (cx, cy = centre, r = rayon) et un halo plus large et transparent -->
-  <circle cx="1000" cy="100" r="66" fill="url(#moon)" opacity=".92"/>
-  <circle cx="1000" cy="100" r="88" fill="#ff9bd9" opacity=".10"/>
+  <!-- Deux halos lumineux flous : cx, cy = centre, r = rayon, opacity = transparence -->
+  <circle cx="1060" cy="60" r="130" fill="#8b5cf6" opacity=".35" filter="url(#blur)"/>
+  <circle cx="160" cy="400" r="110" fill="#38bdf8" opacity=".20" filter="url(#blur)"/>
 
-  <!-- Les montagnes : deux formes dessinées avec "path" (une suite de points reliés) -->
-  <path d="M0 315 120 278l82 30 104-85 102 75 99-43 88 60 90-105 95 72 104-55 100 72 116-58v179H0Z" fill="#171b48" opacity=".88"/>
-  <path d="M0 355 120 326l95 33 85-58 99 48 104-32 95 44 98-70 96 44 95-31 105 50 108-36v102H0Z" fill="#11152f"/>
-
-  <!-- Les étoiles : de petits ronds roses -->
-  <g fill="#ff9bd9" opacity=".85">
-    <circle cx="82" cy="76" r="2.5"/><circle cx="180" cy="130" r="2"/><circle cx="310" cy="65" r="2.5"/>
-    <circle cx="425" cy="112" r="2"/><circle cx="545" cy="55" r="2.5"/><circle cx="685" cy="105" r="2"/>
-    <circle cx="820" cy="54" r="2.5"/><circle cx="1120" cy="185" r="2"/><circle cx="745" cy="200" r="2"/>
-  </g>
-
-  <!-- Les immeubles lointains -->
-  <g opacity=".55" fill="#6b4caa">
-    <path d="M52 300h50v-58h35v58h35v-82h44v82h34v-46h47v46H52Z"/>
-    <path d="M850 310h38v-72h31v72h35v-102h43v102h26v-56h42v56h55v110H850Z"/>
-  </g>
-
-  <!-- L'écran d'ordinateur : le groupe est déplacé avec translate(x y) -->
-  <g transform="translate(710 148)">
-    <rect x="0" y="20" width="300" height="172" rx="15" fill="#11152f" stroke="#8c6be8" stroke-width="3"/>
-    <rect x="15" y="38" width="270" height="137" rx="7" fill="#1b2046"/>
-    <circle cx="22" cy="29" r="3" fill="#ff74c8"/><circle cx="34" cy="29" r="3" fill="#ffe08a"/><circle cx="46" cy="29" r="3" fill="#79e7ff"/>
-    <path d="M42 77h85m-85 22h150m-150 22h112m-112 22h168" stroke="url(#glow)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
-    <path d="m238 78 18 18-18 18m-27-36-18 18 18 18" fill="none" stroke="#ff9bd9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-
-  <!-- Le personnage (développeur) -->
-  <g transform="translate(548 162)">
-    <path d="M66 97c-33-19-40-66-13-91 24-22 76-17 91 17 12 28 1 63-22 79l29 30-88 8 20-36Z" fill="#f3b7c9"/>
-    <path d="M48 62c-20-46 7-83 52-81 27 1 49 17 54 43-18-8-31-18-38-31-16 26-41 42-68 45l5 24-15 0Z" fill="#17152f"/>
-    <path d="M72 91q9 7 18 0m20 0q9 7 18 0" fill="none" stroke="#613654" stroke-width="4" stroke-linecap="round"/>
-    <path d="M30 189c5-44 30-68 76-68s72 24 78 68" fill="#28265f" stroke="#8c6be8" stroke-width="3"/>
-    <path d="M59 139 30 189m107-50 48 50" stroke="#ff74c8" stroke-width="4" opacity=".85"/>
-  </g>
-
-  <!-- Les petits carrés lumineux (effet de lueur) -->
-  <g filter="url(#softGlow)">
-    <rect x="74" y="112" width="7" height="7" rx="2" fill="#79e7ff"/>
-    <rect x="660" y="80" width="6" height="6" rx="2" fill="#ff74c8"/>
-    <rect x="1090" y="255" width="8" height="8" rx="2" fill="#79e7ff"/>
-  </g>
-
-  <!-- ===== LES TEXTES (partie modifiée) =====
+  <!-- ===== LA PARTIE GAUCHE : LES TEXTES =====
     Un <text> écrit des mots dans l'image :
     - x, y : position (x = depuis la gauche, y = depuis le haut)
     - fill : couleur des lettres
-    - font-family : la police (Arial)
+    - font-family : la police
     - font-size : taille des lettres en pixels
-    - font-weight : épaisseur (700/800 = gras)
+    - font-weight : épaisseur (700 / 800 = gras)
     - letter-spacing : espace entre les lettres -->
 
-  <!-- CHANGÉ : le petit titre du haut = ton nouveau titre.
-    J'ai réduit font-size (20 → 18) et letter-spacing (5 → 3)
-    pour que le texte plus long ne touche pas le personnage. -->
-  <text x="82" y="205" fill="#fff4ff" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">JUNIOR PRODUCT ENGINEER · TOGO</text>
+  <!-- Petit titre en majuscules, violet clair -->
+  <text x="70" y="130" fill="#a78bfa" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" letter-spacing="4">JUNIOR PRODUCT ENGINEER</text>
 
-  <!-- Ton nom (inchangé) -->
-  <text x="78" y="270" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="800" letter-spacing="1">ABDOULAYE RIDWAN</text>
+  <!-- Ton nom, grand et blanc -->
+  <text x="68" y="198" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800">Abdoulaye Ridwan</text>
 
-  <!-- CHANGÉ : la phrase du bas, coupée en deux lignes (y=305 puis y=332)
-    pour rester à gauche du personnage. Elle ajoute l'IA. -->
-  <text x="82" y="305" fill="#b9c8ff" font-family="Arial, sans-serif" font-size="22">Créer · apprendre · progresser ✦</text>
-  <text x="82" y="334" fill="#b9c8ff" font-family="Arial, sans-serif" font-size="22">React · JavaScript · Python · IA</text>
+  <!-- Trait coloré sous le nom : stroke = couleur, stroke-width = épaisseur,
+    stroke-linecap="round" = bouts arrondis -->
+  <path d="M70 222H250" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
 
-  <!-- CHANGÉ : le trait coloré est descendu (y = 332 → 356) sous la 2e ligne.
-    stroke = couleur du trait, stroke-width = épaisseur,
-    stroke-linecap="round" = bouts arrondis. -->
-  <path d="M82 356h390" stroke="url(#glow)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Phrase de présentation (gris-bleu clair) -->
+  <text x="70" y="262" fill="#b8c2e0" font-family="Arial, Helvetica, sans-serif" font-size="22">Je construis des outils utiles, avec une touche d'IA.</text>
+
+  <!-- ===== LES ÉTIQUETTES DE TECHNOLOGIES =====
+    Chaque étiquette = un rectangle arrondi (<rect>) + un texte centré (<text>).
+    - rx="17" : coins très arrondis (en forme de pilule)
+    - text-anchor="middle" : le texte est centré sur son x
+    - x du texte = milieu du rectangle (x + largeur / 2) -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#e5e9ff" text-anchor="middle">
+    <rect x="70" y="292" width="82" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#8b5cf6" stroke-opacity=".6"/>
+    <text x="111" y="314">React</text>
+
+    <rect x="164" y="292" width="112" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#8b5cf6" stroke-opacity=".6"/>
+    <text x="220" y="314">JavaScript</text>
+
+    <rect x="288" y="292" width="88" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#8b5cf6" stroke-opacity=".6"/>
+    <text x="332" y="314">Python</text>
+
+    <rect x="388" y="292" width="88" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#8b5cf6" stroke-opacity=".6"/>
+    <text x="432" y="314">Django</text>
+
+    <rect x="488" y="292" width="56" height="34" rx="17" fill="#ffffff" fill-opacity=".08" stroke="#8b5cf6" stroke-opacity=".6"/>
+    <text x="516" y="314">IA</text>
+  </g>
+
+  <!-- Lieu, en bas à gauche, avec un petit point cyan devant -->
+  <circle cx="76" cy="372" r="5" fill="#38bdf8"/>
+  <text x="92" y="378" fill="#8a96bd" font-family="Arial, Helvetica, sans-serif" font-size="16">Kara, Togo</text>
+
+  <!-- ===== LA PARTIE DROITE : LA FENÊTRE DE CODE =====
+    Rectangle foncé avec un contour violet, comme une fenêtre d'éditeur. -->
+  <rect x="730" y="70" width="400" height="280" rx="16" fill="#0d1230" stroke="#3b3470" stroke-width="2"/>
+
+  <!-- Les 3 petits ronds en haut de la fenêtre (rouge, jaune, vert) -->
+  <circle cx="756" cy="96" r="6" fill="#f87171"/>
+  <circle cx="776" cy="96" r="6" fill="#fbbf24"/>
+  <circle cx="796" cy="96" r="6" fill="#34d399"/>
+
+  <!-- Ligne de séparation sous la barre de titre -->
+  <path d="M730 118H1130" stroke="#3b3470" stroke-width="1.5"/>
+
+  <!-- Le code affiché. Police "monospace" = toutes les lettres ont la même largeur.
+    Chaque <tspan> change la couleur d'un morceau de texte :
+    - violet clair : mots-clés (const)
+    - cyan : noms de variables
+    - vert : texte entre guillemets
+    - gris : le reste (accolades, virgules)
+    L'indentation (décalage vers la droite) se fait avec x=784 au lieu de x=760. -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="16">
+    <text x="760" y="152"><tspan fill="#c4b5fd">const</tspan><tspan fill="#7dd3fc"> dev</tspan><tspan fill="#94a3b8"> = {</tspan></text>
+    <text x="784" y="184"><tspan fill="#7dd3fc">nom</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#86efac">"Abdoulaye"</tspan><tspan fill="#94a3b8">,</tspan></text>
+    <text x="784" y="214"><tspan fill="#7dd3fc">rôle</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#86efac">"Product Engineer"</tspan><tspan fill="#94a3b8">,</tspan></text>
+    <text x="784" y="244"><tspan fill="#7dd3fc">stack</tspan><tspan fill="#94a3b8">: [</tspan><tspan fill="#86efac">"React"</tspan><tspan fill="#94a3b8">, </tspan><tspan fill="#86efac">"Python"</tspan><tspan fill="#94a3b8">],</tspan></text>
+    <text x="784" y="274"><tspan fill="#7dd3fc">objectif</tspan><tspan fill="#94a3b8">: </tspan><tspan fill="#86efac">"construire"</tspan><tspan fill="#94a3b8">,</tspan></text>
+    <text x="760" y="304"><tspan fill="#94a3b8">};</tspan></text>
+  </g>
 </svg>
